@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { useNavigate, useParams } from "react-router";
 import { useTodoStore } from "../../data/store/todoStore";
 import { AddTodo } from "../../domain/usecases/AddTodo";
 import { EditTodo } from "../../domain/usecases/EditTodo";
 import { TodoRepositoryImpl } from "../../data/repositories/TodoRepositoryImpl";
 import { type Todo } from "../../domain/entities/Todo";
+import BackArrow from "../../assets/back.svg";
+import Complete from "../../assets/complete.svg";
 
 const addTodoUseCase = new AddTodo(new TodoRepositoryImpl());
 const editTodoUseCase = new EditTodo(new TodoRepositoryImpl());
@@ -24,35 +26,27 @@ const CreateEdit: React.FC = () => {
 
     navigate("/");
   };
-  console.log("tee");
+
   return (
-    <div className="flex-1 flex flex-col justify-center w-full max-w-md  rounded-lg shadow-md p-6">
-      <h1 className="text-2xl font-bold mb-4">
-        {id ? "Редактировать задачу" : "Создать задачу"}
-      </h1>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
+    <div className="flex-1  flex flex-col  w-full max-w-md p-6">
+      <form className="flex flex-col gap-[1rem]" onSubmit={handleSubmit}>
+        <div className="header flex items-center justify-between ">
+          <button onClick={() => navigate("/")} className="mt-2 ">
+            <img src={BackArrow} alt="Вернуться назад" />
+          </button>
+          <button type="submit">
+            <img src={Complete} alt="Завершить задачу" />
+          </button>
+        </div>
+        <textarea
           value={text}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+          onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
             setText(e.target.value)
           }
-          placeholder="Введите текст задачи"
+          placeholder="Add new task..."
           className="w-full border border-gray-300 p-2 rounded mb-4"
         />
-        <button
-          type="submit"
-          className="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600"
-        >
-          {id ? "Сохранить" : "Добавить"}
-        </button>
       </form>
-      <button
-        onClick={() => navigate("/")}
-        className="mt-2 w-full bg-gray-500 text-white py-2 rounded hover:bg-gray-600"
-      >
-        Отмена
-      </button>
     </div>
   );
 };

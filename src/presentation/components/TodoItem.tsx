@@ -19,7 +19,7 @@ const TodoItem: React.FC<TodoItemProps> = ({
   const navigate = useNavigate();
 
   return (
-    <li className="min-w-[250px] gap-[1rem] flex items-center justify-between bg-gray-50 p-[1rem] rounded-[10px]">
+    <li className="w-full min-w-[250px] gap-[1rem] flex items-center justify-between bg-gray-50 p-[1rem] rounded-[10px]">
       <button
         onClick={() => onToggleComplete(todo.id)}
         className="cursor-pointer text-blue-500 hover:text-blue-700"
@@ -37,7 +37,7 @@ const TodoItem: React.FC<TodoItemProps> = ({
         </div>
       </button>
       <span
-        className={`flex-1 ${
+        className={`flex-1 break-words overflow-auto ${
           todo.completed ? "line-through text-gray-500" : ""
         }`}
       >

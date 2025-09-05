@@ -23,7 +23,8 @@ const Home: React.FC = () => {
   };
 
   return (
-    <div className="flex  flex-col justify-center items-center  w-full max-w-md ">
+    <div className="flex flex-col justify-start gap-[1rem] items-center w-full max-w-md ">
+      <h1 className="text-[1.5rem] font-semibold">My tasks</h1>
       {todos.length === 0 ? (
         <div className="flex flex-col text-center gap-[1rem]">
           <img className="max-w-[271px]" src={Substract} alt="#" />

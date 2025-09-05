@@ -11,7 +11,7 @@ const TodoList: React.FC<TodoListProps> = ({
   onRemove,
 }) => {
   return (
-    <ul>
+    <ul className="w-full flex flex-col gap-[1rem] ">
       {todos.map((todo) => (
         <TodoItem
           key={todo.id}
